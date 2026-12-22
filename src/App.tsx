@@ -5,6 +5,8 @@ import SwapButton from "./components/SwapButton";
 import Result from "./components/Result";
 import History from "./components/History";
 import Favorites from "./components/Favorites";
+import RateChart from "./components/RateChart";
+import RatesSource from "./components/RatesSource";
 import { useConverter } from "./hooks/useConverter";
 
 function App() {
@@ -19,6 +21,7 @@ function App() {
     loading,
     error,
     hasConverted,
+    ratesDate,
     currencies,
     history,
     isValidAmount,
@@ -86,6 +89,8 @@ function App() {
         {total != null && !loading && !error && hasConverted && (
           <Result amount={Number(amount)} from={from} to={to} total={total} />
         )}
+        <RateChart from={from} to={to} />
+        <RatesSource date={ratesDate} />
 
         <button
           className="btn-primary"

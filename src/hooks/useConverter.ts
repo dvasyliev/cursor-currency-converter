@@ -24,6 +24,7 @@ export function useConverter() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [hasConverted, setHasConverted] = useState(false);
+  const [ratesDate, setRatesDate] = useState<string | null>(null);
   const [history, setHistory] = useState<HistoryEntry[]>(loadHistory);
   const [currencies, setCurrencies] = useState<
     { code: string; name: string; flag?: string }[]
@@ -83,6 +84,7 @@ export function useConverter() {
       const data = await getRates(Number(amount), from, to);
       const { total } = convertAmount(Number(amount), data.rates[to]);
       setTotal(total);
+      setRatesDate(data.date);
       setHasConverted(true);
       addToHistory({ amount: Number(amount), from, to, total });
     } catch (e: any) {
@@ -106,6 +108,7 @@ export function useConverter() {
           data.rates[from]
         );
         setTotal(swapped);
+        setRatesDate(data.date);
         setError(null);
         setHasConverted(true);
         addToHistory({ amount: Number(amount), from: to, to: from, total: swapped });
@@ -131,6 +134,7 @@ export function useConverter() {
     loading,
     error,
     hasConverted,
+    ratesDate,
     currencies,
     history,
     isValidAmount,

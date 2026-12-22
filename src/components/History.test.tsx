@@ -42,6 +42,7 @@ describe("History", () => {
     vi.mocked(getRates).mockImplementation(async (amount, from, to) => ({
       amount,
       base: from,
+      date: "2026-12-21",
       rates: { [to]: amount * 3 },
     }));
   });

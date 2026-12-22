@@ -7,6 +7,6 @@ export async function getRates(amount: number, from: string, to: string) {
   if (!res.ok) {
     throw new Error(`Frankfurter error: ${res.status}`);
   }
-  const data: { amount: number; base: string; rates: Record<string, number> } = await res.json();
+  const data: { amount: number; base: string; date: string; rates: Record<string, number> } = await res.json();
   return data;
 }
