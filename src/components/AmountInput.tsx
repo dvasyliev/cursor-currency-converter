@@ -14,6 +14,8 @@ export default function AmountInput({
   label = "Enter Amount",
 }: Props) {
   const helpId = "amount-help";
+  const errorId = "amount-error";
+  const isInvalid = !(Number(value) > 0);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
@@ -43,12 +45,17 @@ export default function AmountInput({
         onChange={handleChange}
         className="input"
         placeholder="1"
-        aria-describedby={helpId}
+        aria-describedby={isInvalid ? `${helpId} ${errorId}` : helpId}
         pattern="[0-9]*[.,]?[0-9]*"
       />
       <small id={helpId} className="help">
         Up to {maxIntegerDigits} digits allowed before the decimal point.
       </small>
+      {isInvalid && (
+        <small id={errorId} className="help" style={{ color: "var(--error)" }}>
+          {label} is empty or 0. Enter a number greater than 0, for example 10.
+        </small>
+      )}
     </div>
   );
 }

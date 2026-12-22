@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "error-messages": {
+      "commit": "4f590e79980af18039352e02703f93c570b2885f",
+      "computedHash": "6b1e587f9fffe2ff1df4546527d91f457f8042364d4b9a59798f9849b17510c2",
+      "skillPath": "cursor/skills/error-messages/SKILL.md",
+      "source": "dvasyliev/ai-dev-tools-getting-started",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

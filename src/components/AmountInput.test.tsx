@@ -44,4 +44,28 @@ describe("AmountInput", () => {
     expect(help).toBeInTheDocument();
     expect(input).toHaveAttribute("aria-describedby");
   });
+
+  const message =
+    "Enter Amount is empty or 0. Enter a number greater than 0, for example 10.";
+
+  it.each([
+    ["shows a message for an empty amount", ""],
+    ["shows a message for 0", "0"],
+  ])("%s", (_name, value) => {
+    render(<AmountInput value={value} onChange={vi.fn()} />);
+    expect(screen.getByText(message)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^enter amount/i)).toHaveAttribute(
+      "aria-describedby",
+      "amount-help amount-error"
+    );
+  });
+
+  it("hides the message for 5", () => {
+    render(<AmountInput value="5" onChange={vi.fn()} />);
+    expect(screen.queryByText(message)).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/enter amount/i)).toHaveAttribute(
+      "aria-describedby",
+      "amount-help"
+    );
+  });
 });
