@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import AmountInput from "./components/AmountInput";
 import CurrencySelect from "./components/CurrencySelect";
 import SwapButton from "./components/SwapButton";
@@ -27,8 +27,26 @@ function App() {
     clearHistory,
   } = useConverter();
 
+  const [theme, setTheme] = useState(() =>
+    localStorage.getItem("theme") === "dark" ? "dark" : "light"
+  );
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
   return (
     <div className="app-root">
+      <header>
+        <button
+          type="button"
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+        >
+          {theme === "dark" ? "Light theme" : "Dark theme"}
+        </button>
+      </header>
+
       <div className="card">
         <h1>Currency Converter</h1>
 
