@@ -34,7 +34,7 @@ A modern, real-time currency converter web application built with React and Type
 ### API
 
 - **Frankfurter API**: Free, open-source currency exchange rate API
-  - Endpoint: `https://api.frankfurter.app`
+  - Endpoint: `https://api.frankfurter.dev/v1`
 
 ### Build Tools
 
@@ -137,7 +137,7 @@ npm run coverage
 ### Application Flow
 
 1. On initial load, the application fetches available currencies from the Frankfurter API
-2. Default currencies are set (USD and NPR by default, or first available currencies)
+2. Default currencies are set (USD and EUR by default, or first available currencies)
 3. When the user clicks "Get Exchange Rate", the app:
    - Validates the input amount
    - Fetches the latest exchange rate from the API
@@ -156,8 +156,8 @@ npm run coverage
 
 The application uses the Frankfurter API for:
 
-- **Currency List**: `GET https://api.frankfurter.app/currencies`
-- **Exchange Rates**: `GET https://api.frankfurter.app/latest?amount={amount}&from={from}&to={to}`
+- **Currency List**: `GET https://api.frankfurter.dev/v1/currencies`
+- **Exchange Rates**: `GET https://api.frankfurter.dev/v1/latest?amount={amount}&from={from}&to={to}`
 
 ### Error Handling
 

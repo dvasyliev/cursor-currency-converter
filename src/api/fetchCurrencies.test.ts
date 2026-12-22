@@ -23,7 +23,7 @@ describe("fetchCurrencies", () => {
     const result = await fetchCurrencies();
     expect(result).toEqual({ USD: "United States Dollar", EUR: "Euro" });
     expect(globalThis.fetch).toHaveBeenCalledWith(
-      "https://api.frankfurter.app/currencies",
+      "https://api.frankfurter.dev/v1/currencies",
       { signal: undefined }
     );
   });
@@ -43,7 +43,7 @@ describe("fetchCurrencies", () => {
       .mockResolvedValue({ ok: true, json: mockJson } as any);
     await fetchCurrencies(controller.signal);
     expect(globalThis.fetch).toHaveBeenCalledWith(
-      "https://api.frankfurter.app/currencies",
+      "https://api.frankfurter.dev/v1/currencies",
       { signal: controller.signal }
     );
   });

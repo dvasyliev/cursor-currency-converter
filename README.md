@@ -95,3 +95,7 @@ Run the `npm install` command to install all the libraries needed to run the app
 Run the `npm run dev` command in terminal to start the application.
 Open [http://localhost:5173](http://localhost:5173) to view it in your browser (or use PORT you provided in `.env` file.
 The page will reload when you make changes.
+
+## Exchange rates
+
+The app uses the Frankfurter API `v1` (`https://api.frankfurter.dev/v1`), which needs no key. It stays on `v1`, although `v2` exists: `v1` remains available, and it has only the rates of the European Central Bank.

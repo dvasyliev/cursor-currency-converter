@@ -25,11 +25,11 @@ describe("App", () => {
   });
 
   it("loads currencies and converts amount", async () => {
-    // After currencies load, App normalizes to from=EUR, to=USD
+    // The app starts with from=USD, to=EUR
     (getRates as any).mockResolvedValue({
       amount: 1,
-      base: "EUR",
-      rates: { USD: 2 },
+      base: "USD",
+      rates: { EUR: 2 },
     });
     render(<App />);
 
@@ -44,7 +44,7 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: /get exchange rate/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/eur =/i)).toBeInTheDocument();
+      expect(screen.getByText(/usd =/i)).toBeInTheDocument();
     });
 
     expect(getRates).toHaveBeenCalledWith(
@@ -66,23 +66,23 @@ describe("App", () => {
   });
 
   it("swaps currencies and fetches swapped rate when valid", async () => {
-    // First convert: from=EUR to=USD
+    // First convert: from=USD to=EUR
+    (getRates as any).mockResolvedValueOnce({
+      amount: 1,
+      base: "USD",
+      rates: { EUR: 2 },
+    });
+    // After swap: from=EUR to=USD (swap handler)
     (getRates as any).mockResolvedValueOnce({
       amount: 1,
       base: "EUR",
-      rates: { USD: 2 },
+      rates: { USD: 3 },
     });
-    // After swap: from=USD to=EUR (swap handler)
+    // After swap, clicking convert again: from=EUR to=USD
     (getRates as any).mockResolvedValueOnce({
       amount: 1,
-      base: "USD",
-      rates: { EUR: 3 },
-    });
-    // After swap, clicking convert again: from=USD to=EUR
-    (getRates as any).mockResolvedValueOnce({
-      amount: 1,
-      base: "USD",
-      rates: { EUR: 3 },
+      base: "EUR",
+      rates: { USD: 3 },
     });
 
     render(<App />);
@@ -92,7 +92,7 @@ describe("App", () => {
 
     // Initial convert
     fireEvent.click(screen.getByRole("button", { name: /get exchange rate/i }));
-    await screen.findByText(/eur =/i);
+    await screen.findByText(/usd =/i);
 
     // Swap
     fireEvent.click(screen.getByRole("button", { name: /swap currencies/i }));
@@ -102,7 +102,7 @@ describe("App", () => {
       name: /get exchange rate/i,
     });
     fireEvent.click(convertBtn);
-    await screen.findByText(/usd =/i);
+    await screen.findByText(/eur =/i);
     expect(getRates).toHaveBeenCalledTimes(3);
   });
 
@@ -148,19 +148,19 @@ describe("App", () => {
   it("clears result and error when inputs change", async () => {
     (getRates as any).mockResolvedValue({
       amount: 1,
-      base: "EUR",
-      rates: { USD: 2 },
+      base: "USD",
+      rates: { EUR: 2 },
     });
     render(<App />);
     await screen.findByLabelText(/from/i);
     const input = screen.getByLabelText(/enter amount/i) as HTMLInputElement;
     fireEvent.change(input, { target: { value: "1" } });
     fireEvent.click(screen.getByRole("button", { name: /get exchange rate/i }));
-    await screen.findByText(/eur =/i);
+    await screen.findByText(/usd =/i);
     // force an error via next call
     (getRates as any).mockRejectedValueOnce(new Error("oops"));
     fireEvent.change(screen.getByLabelText(/to/i), {
-      target: { value: "EUR" },
+      target: { value: "USD" },
     });
     // After changing, helper should be shown again, and no result/error
     expect(

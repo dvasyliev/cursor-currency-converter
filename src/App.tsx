@@ -11,7 +11,7 @@ import { convertAmount } from "./utils/convertAmount";
 function App() {
   const [amount, setAmount] = useState<string>("1");
   const [from, setFrom] = useState<string>("USD");
-  const [to, setTo] = useState<string>("NPR");
+  const [to, setTo] = useState<string>("EUR");
   const [total, setTotal] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
