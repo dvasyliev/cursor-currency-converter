@@ -7,7 +7,24 @@ import Result from "./Result";
 describe("Result", () => {
   it("renders formatted output", () => {
     render(<Result amount={1.234} from="USD" to="EUR" total={2.345} />);
-    expect(screen.getByText(/usd =/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/usd =/i, { selector: ".result" })
+    ).toBeInTheDocument();
+  });
+
+  it("shows the rate for one unit", () => {
+    const { rerender } = render(
+      <Result amount={100} from="USD" to="EUR" total={93} />
+    );
+    expect(screen.getByText("1 USD = 0.93 EUR")).toBeInTheDocument();
+
+    rerender(<Result amount={2} from="EUR" to="JPY" total={346.08} />);
+    expect(screen.getByText("1 EUR = 173.04 JPY")).toBeInTheDocument();
+  });
+
+  it("shows a small rate without rounding it to 0", () => {
+    render(<Result amount={1000} from="IDR" to="EUR" total={0.051} />);
+    expect(screen.getByText("1 IDR = 0.000051 EUR")).toBeInTheDocument();
   });
 
   it("rounds to two fraction digits", () => {
