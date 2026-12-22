@@ -76,13 +76,13 @@ function App() {
         </div>
 
         {error && (
-          <p className="result" style={{ color: "#b91c1c" }}>
+          <p className="result" style={{ color: "var(--error)" }}>
             {error}
           </p>
         )}
         {loading && <p className="result">Fetching latest rate…</p>}
         {!hasConverted && !loading && !error && (
-          <p className="result" style={{ color: "#666" }}>
+          <p className="result" style={{ color: "var(--muted)" }}>
             Enter an amount and click convert to see the result.
           </p>
         )}

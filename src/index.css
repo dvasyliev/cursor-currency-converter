@@ -5,9 +5,12 @@
   --muted: #6b7280;
   --primary: #7c6cff;
   --primary-600: #6a59ff;
+  --error: #b91c1c;
+  --grid: #e5e7eb;
+  --line: #6a59ff;
 }
 
-[data-theme="dark"] { --bg: #0f172a; --card: #111827; --text: #e5e7eb; --muted: #9ca3af; }
+[data-theme="dark"] { --bg: #0f172a; --card: #111827; --text: #e5e7eb; --muted: #9ca3af; --error: #fca5a5; --grid: #374151; --line: #a5b4fc; }
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }

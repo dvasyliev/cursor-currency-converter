@@ -66,10 +66,18 @@ export default function RateChart({ from, to }: Props) {
       {!failed && points && (
         <ResponsiveContainer width="100%" height={220}>
           <LineChart data={points}>
-            <CartesianGrid />
-            <XAxis dataKey="date" />
-            <YAxis domain={["auto", "auto"]} />
-            <Line dataKey="rate" dot={false} />
+            <CartesianGrid stroke="var(--grid)" />
+            <XAxis
+              dataKey="date"
+              stroke="var(--muted)"
+              tick={{ fill: "var(--muted)" }}
+            />
+            <YAxis
+              domain={["auto", "auto"]}
+              stroke="var(--muted)"
+              tick={{ fill: "var(--muted)" }}
+            />
+            <Line dataKey="rate" dot={false} stroke="var(--line)" />
           </LineChart>
         </ResponsiveContainer>
       )}
