@@ -4,6 +4,7 @@ import CurrencySelect from "./components/CurrencySelect";
 import SwapButton from "./components/SwapButton";
 import Result from "./components/Result";
 import History from "./components/History";
+import Favorites from "./components/Favorites";
 import { useConverter } from "./hooks/useConverter";
 
 function App() {
@@ -78,6 +79,7 @@ function App() {
       </div>
 
       <History entries={history} onClear={clearHistory} />
+      <Favorites from={from} to={to} onSelect={setTo} />
     </div>
   );
 }
