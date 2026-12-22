@@ -44,7 +44,9 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: /get exchange rate/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/usd =/i)).toBeInTheDocument();
+      expect(
+        screen.getByText(/usd =/i, { selector: ".result" })
+      ).toBeInTheDocument();
     });
 
     expect(getRates).toHaveBeenCalledWith(
@@ -92,7 +94,7 @@ describe("App", () => {
 
     // Initial convert
     fireEvent.click(screen.getByRole("button", { name: /get exchange rate/i }));
-    await screen.findByText(/usd =/i);
+    await screen.findByText(/usd =/i, { selector: ".result" });
 
     // Swap
     fireEvent.click(screen.getByRole("button", { name: /swap currencies/i }));
@@ -102,7 +104,7 @@ describe("App", () => {
       name: /get exchange rate/i,
     });
     fireEvent.click(convertBtn);
-    await screen.findByText(/eur =/i);
+    await screen.findByText(/eur =/i, { selector: ".result" });
     expect(getRates).toHaveBeenCalledTimes(3);
   });
 
@@ -156,7 +158,7 @@ describe("App", () => {
     const input = screen.getByLabelText(/enter amount/i) as HTMLInputElement;
     fireEvent.change(input, { target: { value: "1" } });
     fireEvent.click(screen.getByRole("button", { name: /get exchange rate/i }));
-    await screen.findByText(/usd =/i);
+    await screen.findByText(/usd =/i, { selector: ".result" });
     // force an error via next call
     (getRates as any).mockRejectedValueOnce(new Error("oops"));
     fireEvent.change(screen.getByLabelText(/to/i), {

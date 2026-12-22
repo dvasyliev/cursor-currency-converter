@@ -1,53 +1,23 @@
-import React from "react";
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import "@testing-library/jest-dom";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { it, expect, vi } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
 import App from "./App";
 
 vi.mock("./api/fetchCurrencies", () => ({
-  fetchCurrencies: vi.fn().mockResolvedValue({ USD: "US Dollar", EUR: "Euro" }),
+  fetchCurrencies: vi.fn(async () => ({ USD: "US Dollar", EUR: "Euro" })),
 }));
 
 vi.mock("./api/getRates", () => ({
-  getRates: vi.fn(),
+  getRates: vi.fn(async (amount: number, from: string, to: string) => ({
+    amount, base: from, date: "2026-12-21", rates: { [to]: amount * 3 },
+  })),
 }));
 
-import { fetchCurrencies } from "./api/fetchCurrencies";
-import { getRates } from "./api/getRates";
-
-describe("App swap", () => {
-  beforeEach(() => {
-    vi.resetAllMocks();
-    (fetchCurrencies as any).mockResolvedValue({
-      USD: "US Dollar",
-      EUR: "Euro",
-    });
-  });
-
-  it("keeps the result on screen after swapping currencies", async () => {
-    (getRates as any)
-      .mockResolvedValueOnce({
-        amount: 1,
-        base: "USD",
-        rates: { EUR: 2 },
-      })
-      .mockResolvedValueOnce({
-        amount: 1,
-        base: "EUR",
-        rates: { USD: 0.5 },
-      });
-
-    render(<App />);
-
-    await screen.findByLabelText(/from/i);
-    fireEvent.click(screen.getByRole("button", { name: /get exchange rate/i }));
-
-    await screen.findByText(/usd =/i);
-
-    fireEvent.click(screen.getByRole("button", { name: /swap currencies/i }));
-
-    await waitFor(() => {
-      expect(screen.getByText(/eur =/i)).toBeInTheDocument();
-    });
-  });
+it("keeps the result after swap", async () => {
+  render(<App />);
+  await screen.findAllByRole("option", { name: /USD/ });
+  fireEvent.change(screen.getByLabelText(/enter amount/i), { target: { value: "2" } });
+  fireEvent.click(screen.getByRole("button", { name: /get exchange rate/i }));
+  await screen.findByText("2 USD = 6 EUR", { selector: ".result" });
+  fireEvent.click(screen.getByRole("button", { name: /swap currencies/i }));
+  expect(await screen.findByText("2 EUR = 6 USD", { selector: ".result" })).toBeInTheDocument();
 });
