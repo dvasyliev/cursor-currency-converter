@@ -48,6 +48,23 @@ describe("getRate", () => {
     expect(getRates).toHaveBeenCalledTimes(2);
   });
 
+  it("uses the cache on a weekend, when the API date is Friday", async () => {
+    vi.setSystemTime(new Date(2026, 11, 19, 12)); // Saturday
+    vi.mocked(getRates).mockResolvedValue({
+      amount: 1,
+      base: "USD",
+      date: "2026-12-18", // Friday
+      rates: { EUR: 0.93 },
+    });
+
+    await getRate("USD", "EUR");
+    const second = await getRate("USD", "EUR");
+    vi.useRealTimers();
+
+    expect(second).toEqual({ rate: 0.93, date: "2026-12-18" });
+    expect(getRates).toHaveBeenCalledTimes(1);
+  });
+
   it("an answer without the rate throws and saves nothing", async () => {
     vi.mocked(getRates).mockResolvedValue({
       amount: 1,
