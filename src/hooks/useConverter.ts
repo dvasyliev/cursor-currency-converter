@@ -1,8 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { fetchCurrencies } from "../api/fetchCurrencies";
-import { getRates } from "../api/getRates";
+import { getRate } from "../api/getRate";
 import { makeFlagFromCurrency } from "../utils/makeFlagFromCurrency";
-import { convertAmount } from "../utils/convertAmount";
 import type { HistoryEntry } from "../components/History";
 
 const HISTORY_SIZE = 5;
@@ -81,10 +80,10 @@ export function useConverter() {
     setError(null);
     setLoading(true);
     try {
-      const data = await getRates(Number(amount), from, to);
-      const { total } = convertAmount(Number(amount), data.rates[to]);
+      const { rate, date } = await getRate(from, to);
+      const total = Number(amount) * rate;
       setTotal(total);
-      setRatesDate(data.date);
+      setRatesDate(date);
       setHasConverted(true);
       addToHistory({ amount: Number(amount), from, to, total });
     } catch (e: any) {
@@ -102,13 +101,10 @@ export function useConverter() {
     if (isValidAmount) {
       try {
         setLoading(true);
-        const data = await getRates(Number(amount), to, from);
-        const { total: swapped } = convertAmount(
-          Number(amount),
-          data.rates[from]
-        );
+        const { rate, date } = await getRate(to, from);
+        const swapped = Number(amount) * rate;
         setTotal(swapped);
-        setRatesDate(data.date);
+        setRatesDate(date);
         setError(null);
         setHasConverted(true);
         addToHistory({ amount: Number(amount), from: to, to: from, total: swapped });

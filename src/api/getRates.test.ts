@@ -25,6 +25,16 @@ describe("getRates", () => {
     expect(calledUrl).toContain("to=EUR");
   });
 
+  it("asks the server to check the browser's stored answer", async () => {
+    const json = vi.fn().mockResolvedValue({});
+    globalThis.fetch = vi.fn().mockResolvedValue({ ok: true, json } as any);
+
+    await getRates(1, "USD", "EUR");
+    expect(globalThis.fetch).toHaveBeenCalledWith(expect.any(String), {
+      cache: "no-cache",
+    });
+  });
+
   it("throws with status code on error", async () => {
     globalThis.fetch = vi
       .fn()

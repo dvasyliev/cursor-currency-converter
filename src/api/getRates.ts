@@ -3,7 +3,7 @@ export async function getRates(amount: number, from: string, to: string) {
   url.searchParams.set("amount", String(amount));
   url.searchParams.set("from", from);
   url.searchParams.set("to", to);
-  const res = await fetch(url.toString());
+  const res = await fetch(url.toString(), { cache: "no-cache" });
   if (!res.ok) {
     throw new Error(`Frankfurter error: ${res.status}`);
   }

@@ -80,12 +80,6 @@ describe("App", () => {
       base: "EUR",
       rates: { USD: 3 },
     });
-    // After swap, clicking convert again: from=EUR to=USD
-    (getRates as any).mockResolvedValueOnce({
-      amount: 1,
-      base: "EUR",
-      rates: { USD: 3 },
-    });
 
     render(<App />);
 
@@ -105,7 +99,8 @@ describe("App", () => {
     });
     fireEvent.click(convertBtn);
     await screen.findByText(/eur =/i, { selector: ".result" });
-    expect(getRates).toHaveBeenCalledTimes(3);
+    // The second EUR→USD conversion comes from the day cache.
+    expect(getRates).toHaveBeenCalledTimes(2);
   });
 
   it("disables convert button for invalid amount", async () => {
