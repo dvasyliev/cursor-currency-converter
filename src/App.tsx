@@ -89,6 +89,7 @@ function App() {
         );
         setTotal(swapped);
         setError(null);
+        setHasConverted(true);
       } catch (e: any) {
         setError(e?.message || "Failed to fetch rate");
         setTotal(null);
